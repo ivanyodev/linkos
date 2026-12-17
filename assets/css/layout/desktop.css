@@ -1,0 +1,31 @@
+.desktop {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: calc(100vh - var(--taskbar-h));
+  padding: 18px 20px 24px;
+}
+
+.desktop__icons {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(auto-fill, 106px);
+  grid-auto-columns: 98px;
+  justify-content: start;
+  gap: 10px 8px;
+  align-content: start;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 6px;
+  touch-action: pan-x;
+}
+
+.desktop__icons::-webkit-scrollbar {
+  height: 6px;
+}
+
+.desktop__icons::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+}

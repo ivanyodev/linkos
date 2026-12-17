@@ -1,0 +1,5 @@
+:root {
+  --text-light: #ffffff;
+  --taskbar-h: 44px;
+  --ease: cubic-bezier(0.2, 0.85, 0.25, 1);
+}

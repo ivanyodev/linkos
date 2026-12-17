@@ -1,0 +1,22 @@
+.subfolder-pill.subfolder-pill--drop-target {
+  border-color: #1565c0;
+  background: var(--drop-bg);
+  box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.45);
+}
+
+.subfolder-pill--selected {
+  border-color: #1565c0;
+  background: var(--pill-selected-bg);
+}
+
+.subfolder-pill--cut {
+  opacity: 0.45;
+}
+
+.subfolder-pill__icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  font-size: 18px;
+  color: var(--folder-color-tile);
+}

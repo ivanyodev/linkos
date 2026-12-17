@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "LinkOS",
+  "short_name": "LinkOS",
+  "version": "1.11.0",
+  "description": "Escritorio estilo Windows 7 Aero para organizar tus marcadores. Carpetas, ventanas, menú Inicio, temas, búsqueda y exportación JSON compatible con Chrome.",
+  "action": {
+    "default_title": "Abrir LinkOS",
+    "default_icon": {
+      "16": "assets/icons/start-orb.png",
+      "32": "assets/icons/start-orb.png",
+      "48": "assets/icons/start-orb.png",
+      "128": "assets/icons/start-orb.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icons/start-orb.png",
+    "32": "assets/icons/start-orb.png",
+    "48": "assets/icons/start-orb.png",
+    "128": "assets/icons/start-orb.png"
+  },
+  "background": {
+    "service_worker": "assets/js/background.js"
+  }
+}

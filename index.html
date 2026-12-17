@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO primario -->
+  <title>LinkOS — Escritorio de marcadores estilo Windows 7 Aero</title>
+  <meta name="description" content="LinkOS es un escritorio visual inspirado en Windows 7 Aero para organizar y gestionar tus marcadores. Importa, exporta, busca y navega carpetas y enlaces como en un sistema operativo clásico. Disponible como extensión Chrome y página web." />
+  <meta name="keywords" content="LinkOS, marcadores, bookmarks, gestor de favoritos, escritorio, Windows 7, Aero, organización de enlaces, extensión Chrome, menú inicio, carpetas de marcadores" />
+  <meta name="author" content="LinkOS" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#0078d7" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="application-name" content="LinkOS" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LinkOS" />
+  <meta property="og:title" content="LinkOS — Escritorio de marcadores estilo Windows 7 Aero" />
+  <meta property="og:description" content="Organiza tus marcadores en un escritorio visual inspirado en Windows 7 Aero. Carpetas, ventanas, menú Inicio, temas claros/oscuros y búsqueda instantánea." />
+  <meta property="og:image" content="assets/images/preview.jpeg" />
+  <meta property="og:image:alt" content="Vista previa de LinkOS, escritorio visual para gestionar marcadores" />
+  <meta property="og:locale" content="es_PE" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="LinkOS — Escritorio de marcadores" />
+  <meta name="twitter:description" content="Escritorio visual estilo Windows 7 Aero para gestionar tus marcadores de forma elegante y productiva." />
+  <meta name="twitter:image" content="assets/images/preview.jpeg" />
+  <meta name="twitter:image:alt" content="Vista previa de LinkOS, escritorio visual para gestionar marcadores" />
+
+  <!-- Iconos -->
+  <link rel="icon" type="image/png" href="assets/icons/favicon.ico" />
+  <link rel="apple-touch-icon" href="assets/icons/favicon.ico" />
+  <link rel="mask-icon" href="assets/icons/favicon.ico" color="#0078d7" />
+
+  <!-- Datos estructurados (Schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "LinkOS",
+    "alternateName": "LinkOS Desktop",
+    "applicationCategory": "BrowserApplication",
+    "operatingSystem": "Chrome, Microsoft Edge, Chromium",
+    "browserRequirements": "Requires JavaScript. Chrome/Edge recommended for full extension features.",
+    "description": "Escritorio visual inspirado en Windows 7 Aero para organizar y gestionar marcadores (bookmarks). Incluye carpetas, ventanas, menú Inicio, temas, arrastrar y soltar, y exportación JSON compatible con Chrome.",
+    "inLanguage": "es",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "Escritorio con iconos de carpetas y enlaces",
+      "Ventanas con historial y breadcrumbs",
+      "Menú Inicio e importación/exportación JSON",
+      "Temas claro/oscuro y colores de acento",
+      "Búsqueda, selección múltiple y menús contextuales",
+      "Extensión Chrome Manifest V3 y uso como página web"
+    ]
+  }
+  </script>
+
+  <!-- Font Awesome 6 Free: antes del CSS propio para que este tenga prioridad -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="assets/css/base/variables.css" />
+  <link rel="stylesheet" href="assets/css/base/reset.css" />
+  <link rel="stylesheet" href="assets/css/base/base.css" />
+  <link rel="stylesheet" href="assets/css/layout/desktop.css" />
+  <link rel="stylesheet" href="assets/css/layout/taskbar.css" />
+  <link rel="stylesheet" href="assets/css/components/icon-box.css" />
+  <link rel="stylesheet" href="assets/css/components/desktop-item.css" />
+  <link rel="stylesheet" href="assets/css/components/window.css" />
+  <link rel="stylesheet" href="assets/css/components/subfolder-pill.css" />
+  <link rel="stylesheet" href="assets/css/components/link-card.css" />
+  <link rel="stylesheet" href="assets/css/components/start-menu.css" />
+  <link rel="stylesheet" href="assets/css/components/context-menu.css" />
+  <link rel="stylesheet" href="assets/css/components/dialog.css" />
+  <link rel="stylesheet" href="assets/css/components/settings.css" />
+
+  <!-- Sin defer: el tema debe aplicarse antes del primer pintado -->
+  <script src="assets/js/core/namespace.js"></script>
+  <script src="assets/js/config/accent-tokens.js"></script>
+  <script src="assets/js/config/theme-profiles.js"></script>
+  <script src="assets/js/services/theme-manager.js"></script>
+  <script src="assets/js/utils/helpers.js" defer></script>
+  <script src="assets/js/services/bookmarks.js" defer></script>
+  <script src="assets/js/services/tree-actions.js" defer></script>
+  <script src="assets/js/services/clipboard.js" defer></script>
+  <script src="assets/js/features/item-interactions.js" defer></script>
+  <script src="assets/js/components/context-menu.js" defer></script>
+  <script src="assets/js/components/dialogs.js" defer></script>
+  <script src="assets/js/components/desktop.js" defer></script>
+  <script src="assets/js/components/window-manager.js" defer></script>
+  <script src="assets/js/components/taskbar.js" defer></script>
+  <script src="assets/js/components/start-menu.js" defer></script>
+  <script src="assets/js/components/settings.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+
+  <!-- Escritorio -->
+  <main class="desktop" id="desktop">
+    <h1 class="visually-hidden">LinkOS — Escritorio de marcadores estilo Windows 7 Aero</h1>
+    <div class="desktop__icons" id="desktopIcons"></div>
+  </main>
+
+  <!-- Ventanas de carpetas -->
+  <section id="windowsLayer" aria-label="Ventanas abiertas"></section>
+
+  <!-- Menú Inicio -->
+  <nav class="start-menu" id="startMenu" aria-label="Menú Inicio">
+    <div class="start-menu__header">
+      <span>Inicio</span>
+      <span id="menuFileBadge" aria-live="polite">Sin archivo</span>
+    </div>
+    <div class="start-menu__body">
+      <div class="start-menu__actions" id="startMenuActions">
+        <button type="button" class="start-menu__item" id="menuImportBtn">
+          <i class="fa-solid fa-file-import start-menu__icon" aria-hidden="true"></i>
+          <span>Importar JSON</span>
+        </button>
+        <button type="button" class="start-menu__item" id="menuExportBtn">
+          <i class="fa-solid fa-file-export start-menu__icon" aria-hidden="true"></i>
+          <span>Exportar JSON</span>
+        </button>
+        <button type="button" class="start-menu__item" id="menuSettingsBtn">
+          <i class="fa-solid fa-gear start-menu__icon" aria-hidden="true"></i>
+          <span>Configuración</span>
+        </button>
+      </div>
+      <div class="start-menu__results" id="startMenuResults" hidden></div>
+    </div>
+    <div class="start-menu__search">
+      <input type="text" class="start-menu__search-input" id="startSearchInput" placeholder="Buscar programas y archivos" aria-label="Buscar programas y archivos" autocomplete="off" />
+      <button type="button" class="start-menu__search-clear" id="startSearchClear" title="Limpiar búsqueda" aria-label="Limpiar búsqueda" hidden>
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <i class="fa-solid fa-magnifying-glass start-menu__search-icon" aria-hidden="true"></i>
+    </div>
+  </nav>
+  <input type="file" id="jsonFileInput" accept=".json,application/json" hidden />
+
+  <!-- Menú contextual -->
+  <div class="context-menu" id="contextMenu" role="group" aria-label="Menú contextual"></div>
+
+  <!-- Diálogos -->
+  <div class="dialog" id="addShortcutDialog">
+    <form class="dialog__box" id="addShortcutForm" role="dialog" aria-modal="true" aria-labelledby="addShortcutTitle">
+      <h2 class="dialog__title" id="addShortcutTitle">Nuevo acceso directo</h2>
+      <div class="dialog__body">
+        <label class="dialog__field">
+          <span>Nombre</span>
+          <input class="dialog__input" type="text" id="shortcutNameInput" placeholder="Ej. YouTube" required />
+        </label>
+        <label class="dialog__field">
+          <span>URL</span>
+          <input class="dialog__input" type="url" id="shortcutUrlInput" placeholder="https://ejemplo.com" required />
+        </label>
+        <label class="dialog__field">
+          <span>Descripción <span class="dialog__optional">(opcional)</span></span>
+          <input class="dialog__input" type="text" id="shortcutDescInput" placeholder="Notas o palabras clave para buscar" maxlength="300" />
+        </label>
+        <div class="dialog__actions">
+          <button type="button" class="dialog__button" id="cancelShortcutBtn">Cancelar</button>
+          <button type="submit" class="dialog__button dialog__button--primary" id="shortcutSubmitBtn">Guardar</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="dialog" id="nameDialog">
+    <form class="dialog__box" id="nameDialogForm" role="dialog" aria-modal="true" aria-labelledby="nameDialogTitle">
+      <h2 class="dialog__title" id="nameDialogTitle">Nombre</h2>
+      <div class="dialog__body">
+        <label class="dialog__field">
+          <span id="nameFieldLabel">Nombre</span>
+          <input class="dialog__input" type="text" id="nameDialogInput" required />
+        </label>
+        <div class="dialog__actions">
+          <button type="button" class="dialog__button" id="cancelNameBtn">Cancelar</button>
+          <button type="submit" class="dialog__button dialog__button--primary">Aceptar</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+
+  <div class="dialog" id="propsDialog">
+    <div class="dialog__box dialog__box--props" role="dialog" aria-modal="true" aria-labelledby="propsDialogTitle">
+      <h2 class="dialog__title" id="propsDialogTitle">Propiedades</h2>
+      <div class="dialog__body">
+        <div id="propsDialogBody" class="props-grid"></div>
+        <div class="dialog__actions">
+          <button type="button" class="dialog__button dialog__button--primary" id="closePropsBtn" data-close-props>Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Configuración -->
+  <div class="dialog dialog--clear" id="settingsDialog">
+    <div class="dialog__box" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <header class="window__titlebar dialog__titlebar">
+        <h2 class="window__title" id="settingsTitle"><i class="fa-solid fa-gear" aria-hidden="true"></i>Selector de tema de la interfaz</h2>
+        <div class="window__controls">
+          <button type="button" class="window__control window__control--close" data-close title="Cerrar" aria-label="Cerrar">×</button>
+        </div>
+      </header>
+      <div class="dialog__body">
+        <div id="settingsFields"></div>
+        <div class="dialog__actions">
+          <button type="button" class="dialog__button dialog__button--primary" data-close>Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra de tareas -->
+  <footer class="taskbar" aria-label="Barra de tareas">
+    <div class="taskbar__left">
+      <button type="button" class="taskbar__orb" id="startOrbBtn" title="Inicio" aria-label="Inicio" aria-controls="startMenu" aria-expanded="false"></button>
+      <div class="taskbar__windows" id="taskbarWindows" role="group" aria-label="Ventanas"></div>
+    </div>
+    <div class="taskbar__right">
+      <div class="taskbar__clock" id="trayClock">--:--<br />--/--/----</div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,54 @@
+.icon-box {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 1px solid transparent;
+  box-shadow: none;
+}
+
+.icon-box--folder {
+  color: var(--folder-color);
+  font-size: 36px;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
+}
+
+.icon-box__image {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));
+}
+
+.icon-box__fallback {
+  font-size: 28px;
+  color: #7cc4ff;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));
+}
+
+.icon-box__arrow {
+  position: absolute;
+  bottom: -1px;
+  left: -1px;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: #ffffff;
+  color: #0b4f8a;
+  font-size: 9px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.icon-box__fallback--hidden {
+  display: none;
+}
+
+.icon-box__fallback--visible {
+  display: grid;
+}

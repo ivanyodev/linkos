@@ -1,0 +1,76 @@
+.context-menu {
+  position: fixed;
+  min-width: 225px;
+  border-radius: 6px;
+  padding: 5px;
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--menu-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(30, 62, 102, 0.45);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+  z-index: 200;
+}
+
+.context-menu--open {
+  display: flex;
+}
+
+.context-menu__button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 8px 11px;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: var(--control-text);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.context-menu__button:hover {
+  background: linear-gradient(90deg, #3b8fd9, #256cb0);
+  color: #ffffff;
+}
+
+.context-menu__button--danger:hover {
+  background: linear-gradient(90deg, #d9483b, #b32d21);
+  color: #ffffff;
+}
+
+.context-menu__icon {
+  width: 20px;
+  margin-right: 8px;
+  flex-shrink: 0;
+  text-align: center;
+  font-size: 15px;
+}
+
+.context-menu__icon--cut { color: var(--icon-neutral); }
+.context-menu__icon--paste { color: var(--icon-accent); }
+.context-menu__icon--rename { color: var(--icon-rename); }
+.context-menu__icon--delete { color: var(--icon-delete); }
+.context-menu__icon--link { color: var(--icon-accent); }
+.context-menu__icon--folder { color: var(--folder-color-mark); }
+
+/* Sobre el fondo azul o rojo del hover, el icono pasa a blanco. */
+.context-menu__button:hover .context-menu__icon {
+  color: #ffffff;
+}
+
+.context-menu__separator {
+  height: 1px;
+  margin: 4px 6px;
+  background: rgba(30, 62, 102, 0.22);
+}
+
+.context-menu__icon--copy { color: var(--icon-accent); }
+.context-menu__icon--sort { color: var(--icon-neutral, #5a7a9a); }
+
+.context-menu__icon--edit { color: var(--icon-rename, #2b6cb0); }
+.context-menu__icon--props { color: var(--icon-accent, #1e7fd6); }
